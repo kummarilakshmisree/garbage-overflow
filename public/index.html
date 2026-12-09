@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Garbage Collection System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="#">♻ CleanCity</a>
+    <nav>
+        <a href="#report">Report Garbage</a>
+        <a href="#track">Track Report</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">A cleaner neighbourhood starts with you</p>
+            <h1>See overflowing garbage?<span>Let's get it collected.</span></h1>
+            <p>Report overflowing garbage in your area. The municipal team will review your report and update the collection status.</p>
+            <a href="#report" class="primary-link">Report a problem →</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="bin"><div class="bin-lid"></div><div class="bin-body">♻</div></div></div>
+    </section>
+    <section class="section-grid">
+        <div class="panel" id="report">
+            <div class="section-heading">
+                <p class="eyebrow">Step 1</p>
+                <h2>Submit a Garbage Report</h2>
+                <p>Enter the location and describe the problem.</p>
+            </div>
+            <form id="reportForm">
+                <div class="field-row">
+                    <label>Your Name<input type="text" name="name" required placeholder="Enter your name"></label>
+                    <label>Phone Number<input type="tel" name="phone" required placeholder="Enter phone number"></label>
+                </div>
+                <label>Garbage Location<input type="text" name="location" id="location" required placeholder="Street, area or landmark"></label>
+                <button type="button" class="outline-button" id="locationButton">◎ Use My Current Location</button>
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
+                <label>Description<textarea name="description" rows="4" required placeholder="Describe the garbage problem..."></textarea></label>
+                <label>Upload Photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+                <p class="hint">Maximum photo size: 5 MB.</p>
+                <button type="submit" class="primary-button" id="submitButton">Submit Report →</button>
+                <p id="reportMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+        <div class="panel track-panel" id="track">
+            <div class="section-heading">
+                <p class="eyebrow">Step 2</p>
+                <h2>Track Your Report</h2>
+                <p>Enter your tracking code to check the status.</p>
+            </div>
+            <form id="trackForm">
+                <label>Tracking Code<input type="text" name="code" required placeholder="Example: GOC-A1B2C3"></label>
+                <button type="submit" class="primary-button">Check Status →</button>
+            </form>
+            <div id="trackResult" aria-live="polite"></div>
+            <div class="status-key">
+                <h3>Report Status</h3>
+                <p>🟠 Pending</p><p>🔵 Assigned</p><p>🟣 In Progress</p><p>🟢 Collected</p>
+            </div>
+        </div>
+    </section>
+</main>
+<footer><span>♻ CleanCity</span><span>Working together for cleaner streets.</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CleanCity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <a href="index.html" class="brand">♻ CleanCity</a>
+    <nav><a href="index.html">Resident Website</a></nav>
+</header>
+<main class="admin-main">
+    <section class="panel login-panel" id="loginPanel">
+        <div class="section-heading">
+            <p class="eyebrow">Municipal Team</p>
+            <h2>Admin Login</h2>
+            <p>Login to manage garbage collection reports.</p>
+        </div>
+        <form id="loginForm">
+            <label>Username<input type="text" name="username" required autocomplete="username"></label>
+            <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+            <button type="submit" class="primary-button">Login</button>
+            <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+    <section id="dashboard" hidden>
+        <div class="dashboard-heading">
+            <div><p class="eyebrow">Municipal Team</p><h1>Reports Dashboard</h1><p>Manage resident complaints.</p></div>
+            <button class="outline-button" id="logoutButton">Logout</button>
+        </div>
+        <div class="stats-grid" id="stats"></div>
+        <div class="panel dashboard-panel">
+            <h2>Resident Reports</h2>
+            <button class="outline-button" id="refreshButton">Refresh Reports</button>
+            <div id="reportsList"></div>
+        </div>
+    </section>
+</main>
+<footer><span>CleanCity Admin</span><span>Municipal Garbage Collection System</span></footer>
+<script src="admin.js"></script>
+</body>
+</html>
